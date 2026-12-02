@@ -1,1 +1,72 @@
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omnetrainfotech — Outreach Dashboard</title>
+<style>
+  :root{--bg:#0f172a;--card:#1e293b;--muted:#94a3b8;--txt:#e2e8f0;--accent:#38bdf8;--good:#34d399;--warn:#fbbf24;}
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--txt);padding:24px;}
+  h1{font-size:22px;margin:0 0 4px;}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:20px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:22px;}
+  .card{background:var(--card);border-radius:14px;padding:18px;}
+  .card .k{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px;}
+  .card .v{font-size:30px;font-weight:700;margin-top:6px;}
+  .card .v.good{color:var(--good);}
+  .card .v.warn{color:var(--warn);}
+  h2{font-size:15px;margin:26px 0 12px;color:var(--accent);}
+  table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;font-size:13px;}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #334155;}
+  th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;}
+  tr:last-child td{border-bottom:none;}
+  .bars{display:flex;align-items:flex-end;gap:6px;height:130px;background:var(--card);border-radius:12px;padding:14px;}
+  .bar{flex:1;background:linear-gradient(180deg,var(--accent),#0ea5e9);border-radius:4px 4px 0 0;min-height:3px;position:relative;}
+  .bar span{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:9px;color:var(--muted);}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  @media(max-width:720px){.two{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+  <h1>📬 Outreach Dashboard</h1>
+  <div class="sub">Omnetrainfotech · static snapshot · <span id="gen">—</span></div>
+  <div class="grid" id="cards"></div>
+  <h2>Sends per account</h2>
+  <table id="acct"><thead><tr><th>Account</th><th>Total</th><th>Today</th></tr></thead><tbody></tbody></table>
+  <h2>Last 14 days</h2>
+  <div class="bars" id="bars"></div>
+  <div class="two">
+    <div>
+      <h2>Recent sends</h2>
+      <table id="sends"><thead><tr><th>Time</th><th>To</th><th>Account</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div>
+      <h2>Recent replies</h2>
+      <table id="replies"><thead><tr><th>Date</th><th>From</th><th>Subject</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+<script>
+const D = {"generated_at": "2026-12-02 11:25:03 IST", "totals": {"sent_all": 792, "sent_today": 113, "replies_all": 29, "leads_total": 5, "unique_recipients": 781}, "per_account": {"omnetrainfotech.in": {"total": 88, "today": 88}, "nishant.omnetrainfotech.in": {"total": 25, "today": 25}, "email.omnetrainfotech.in": {"total": 0, "today": 0}, "omnetrainfotech@gmail.com": {"total": 0, "today": 0}, "unknown": {"total": 679, "today": 0}}, "daily": [{"date": "2026-11-19", "count": 0}, {"date": "2026-11-20", "count": 0}, {"date": "2026-11-21", "count": 0}, {"date": "2026-11-22", "count": 0}, {"date": "2026-11-23", "count": 0}, {"date": "2026-11-24", "count": 0}, {"date": "2026-11-25", "count": 0}, {"date": "2026-11-26", "count": 0}, {"date": "2026-11-27", "count": 1}, {"date": "2026-11-28", "count": 132}, {"date": "2026-11-29", "count": 300}, {"date": "2026-11-30", "count": 101}, {"date": "2026-12-01", "count": 145}, {"date": "2026-12-02", "count": 113}], "lead_status": {"sent": 2, "found": 3}, "recent_sends": [{"ts": "2026-12-02 05:43:02", "to": "sjcacoffice@gmail.com", "status": "SENT", "account": "nishant.omnetrainfotech.in"}, {"ts": "2026-12-02 05:43:01", "to": "bpssikar.bps@gmail.com", "status": "SENT", "account": "nishant.omnetrainfotech.in"}, {"ts": "2026-12-02 05:43:00", "to": "admissions@kunskapsskolan.edu.in", "status": "SENT", "account": "nishant.omnetrainfotech.in"}, {"ts": "2026-12-02 05:42:59", "to": "saraswatiacademy111@gmail.com", "status": "SENT", "account": "nishant.omnetrainfotech.in"}, {"ts": "2026-12-02 05:42:58", "to": "admission@npssadashivanagar.edu.in", "status": "SENT", "account": "nishant.omnetrainfotech.in"}, {"ts": "2026-12-02 05:42:57", "to": "mngt.mps@gmail.com", "status": "SENT", "account": "nishant.omnetrainfotech.in"}, {"ts": "2026-12-02 05:42:56", "to": "admissions.bmsbrioborivali@gmail.com", "status": "SENT", "account": "nishant.omnetrainfotech.in"}, {"ts": "2026-12-02 05:42:55", "to": "sgsamn@gmail.com", "status": "SENT", "account": "nishant.omnetrainfotech.in"}, {"ts": "2026-12-02 05:42:54", "to": "contactymcaallahabad@gmail.com", "status": "SENT", "account": "nishant.omnetrainfotech.in"}, {"ts": "2026-12-02 05:42:53", "to": "hsmkg@sies.edu.in", "status": "SENT", "account": "nishant.omnetrainfotech.in"}, {"ts": "2026-12-02 05:42:52", "to": "copyright@nss.org.in", "status": "SENT", "account": "nishant.omnetrainfotech.in"}, {"ts": "2026-12-02 05:42:51", "to": "info@depaulsvizag.com", "status": "SENT", "account": "nishant.omnetrainfotech.in"}, {"ts": "2026-12-02 05:42:50", "to": "stxaviersworldschool@gmail.com", "status": "SENT", "account": "nishant.omnetrainfotech.in"}, {"ts": "2026-12-02 05:42:49", "to": "alcjajpurroad@aesl.in", "status": "SENT", "account": "nishant.omnetrainfotech.in"}, {"ts": "2026-12-02 05:42:48", "to": "lifevalleyschool@gmail.com", "status": "SENT", "account": "nishant.omnetrainfotech.in"}, {"ts": "2026-12-02 05:42:47", "to": "principal@theadarshschool.in", "status": "SENT", "account": "nishant.omnetrainfotech.in"}, {"ts": "2026-12-02 05:42:46", "to": "admin@geniusglobalschool.com", "status": "SENT", "account": "nishant.omnetrainfotech.in"}, {"ts": "2026-12-02 05:42:45", "to": "info@nafljakkur.in", "status": "SENT", "account": "nishant.omnetrainfotech.in"}, {"ts": "2026-12-02 05:42:44", "to": "gmsss19-chd@nic.in", "status": "SENT", "account": "nishant.omnetrainfotech.in"}, {"ts": "2026-12-02 05:42:43", "to": "administration@shalompresidency.com", "status": "SENT", "account": "nishant.omnetrainfotech.in"}, {"ts": "2026-12-02 05:42:43", "to": "81114@cbseshiksha.in", "status": "SENT", "account": "nishant.omnetrainfotech.in"}, {"ts": "2026-12-02 05:42:42", "to": "blossoms@blossomsschool.in", "status": "SENT", "account": "nishant.omnetrainfotech.in"}, {"ts": "2026-12-02 05:42:41", "to": "thebritishschool@british-school.org", "status": "SENT", "account": "nishant.omnetrainfotech.in"}, {"ts": "2026-12-02 05:42:40", "to": "info@ssach.org", "status": "SENT", "account": "nishant.omnetrainfotech.in"}, {"ts": "2026-12-02 05:42:39", "to": "cisadmissions.pkl@chitkaraschool.in", "status": "SENT", "account": "nishant.omnetrainfotech.in"}], "recent_replies": [{"date": "Tue, 1 Dec 2026 18:26:39 +0000", "from": "Microsoft Exchange Approval Assistant", "subject": "Expired: [EXTERNAL]White-label Tech Partner for Litmus7 (Next.js /"}, {"date": "Mon, 30 Nov 2026 10:40:00 +0530", "from": "Admin Wagholi Campus <admin@sanskritischoolpune.com>", "subject": "Re: Sanskriti School — own LMS under your own doma"}, {"date": "Sun, 29 Nov 2026 23:52:45 +0530", "from": "\"careers@thewebpeople.in\" <careers@thewebpeople.in>", "subject": "Re: White-label Tech Partner for The Web People (Next.js / React"}, {"date": "Sun, 29 Nov 2026 07:02:58 +0000", "from": "Contact <contact+noreply@brahmavid.com>", "subject": "Re: Launch your own LMS in 24 hours (₹499/mo) —"}, {"date": "Sat, 28 Nov 2026 04:57:52 +0000", "from": "Student Success Team <support@pw.live>", "subject": "Ticket Received - Your White-Label LMS Demo —"}, {"date": "Sat, 28 Nov 2026 04:54:43 +0000", "from": "Admin Footprints <admin@footprintseducation.in>", "subject": "Ticket Received - Your White-Label LMS Demo —"}, {"date": "Tue, 1 Dec 2026 18:26:39 +0000", "from": "Microsoft Exchange Approval Assistant", "subject": "Expired: [EXTERNAL]White-label Tech Partner for Litmus7 (Next.js /"}, {"date": "Mon, 30 Nov 2026 10:40:00 +0530", "from": "Admin Wagholi Campus <admin@sanskritischoolpune.com>", "subject": "Re: Sanskriti School — own LMS under your own doma"}, {"date": "Sun, 29 Nov 2026 23:52:45 +0530", "from": "\"careers@thewebpeople.in\" <careers@thewebpeople.in>", "subject": "Re: White-label Tech Partner for The Web People (Next.js / React"}, {"date": "Sun, 29 Nov 2026 07:02:58 +0000", "from": "Contact <contact+noreply@brahmavid.com>", "subject": "Re: Launch your own LMS in 24 hours (₹499/mo) —"}]};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+(function(){
+  const d=D, t=d.totals;
+  document.getElementById('gen').textContent=d.generated_at;
+  const cards=[['Sent today',t.sent_today,'good'],['Sent (all time)',t.sent_all,''],
+    ['Replies',t.replies_all,'warn'],['Leads',t.leads_total,''],
+    ['Unique recipients',t.unique_recipients,'']];
+  document.getElementById('cards').innerHTML=cards.map(c=>
+    '<div class="card"><div class="k">'+c[0]+'</div><div class="v '+c[2]+'">'+c[1]+'</div></div>').join('');
+  document.querySelector('#acct tbody').innerHTML=Object.entries(d.per_account).map(([k,v])=>
+    '<tr><td>'+esc(k)+'</td><td>'+v.total+'</td><td>'+v.today+'</td></tr>').join('');
+  const max=Math.max(1,...d.daily.map(x=>x.count));
+  document.getElementById('bars').innerHTML=d.daily.map(x=>
+    '<div class="bar" style="height:'+Math.round(x.count/max*100)+'px" title="'+x.date+': '+x.count+'"><span>'+x.date.slice(5)+'</span></div>').join('');
+  document.querySelector('#sends tbody').innerHTML=d.recent_sends.map(s=>
+    '<tr><td>'+esc(s.ts.slice(5,16))+'</td><td>'+esc(s.to)+'</td><td>'+esc(s.account)+'</td></tr>').join('');
+  document.querySelector('#replies tbody').innerHTML=d.recent_replies.map(r=>
+    '<tr><td>'+esc(r.date)+'</td><td>'+esc(r.from)+'</td><td>'+esc(r.subject)+'</td></tr>').join('');
+})();
+</script>
+</body>
+</html>
